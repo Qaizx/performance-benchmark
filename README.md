@@ -526,3 +526,9 @@ performance-benchmark/
 ## License
 
 MIT
+
+## Known inconsistencies
+
+- MongoDB `find({})` memory estimate: README.md line 325 says ~28GB; results/optimized/phase10_mongodb_optimized.md line 24 says ~14 GB. Files disagree; not resolved here.
+- Effect of `ordered` on MongoDB: README.md lines 327-328 and results/base/bulk_load_benchmark.md line 115 say `ordered=True` read about 156x faster (AAPL: 0.05s vs 7.80s); results/optimized/phase10_mongodb_optimized.md line 47 says `ordered=False` is 156x faster for bulk ingestion. Files disagree; not resolved here.
+- The 285x speedup in results/optimized/phase11_sqlserver_bcp_benchmark.md (lines 84 and 116) is measured against a pymssql time of ~20,520s that is a linear extrapolation from a 100K-row subset (lines 18-20 and 80), not a full-dataset measurement.
