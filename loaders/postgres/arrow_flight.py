@@ -50,12 +50,15 @@ import os
 import adbc_driver_postgresql.dbapi as adbc
 import polars as pl
 
+from urllib.parse import quote
+
+from benchmark.env import require_env
 from benchmark.metrics import measure
 
 RAW_CSV = os.path.join(os.path.dirname(__file__), "..", "..", "data", "raw", "all_stocks.csv")
 
 # Standard PostgreSQL URI — ADBC driver connects to unmodified Postgres
-CONN_URI = "postgresql://benchmark:benchmark@localhost:5432/benchmark_db"
+CONN_URI = f"postgresql://benchmark:{quote(require_env('BENCH_PG_PASSWORD'), safe='')}@localhost:5432/benchmark_db"
 
 TABLE = "stocks_arrow_flight"
 COLUMNS = ["date", "ticker", "open", "high", "low", "close", "volume"]
