@@ -184,7 +184,7 @@ RAM, low complexity (no asyncio, no ctid arithmetic, one pip dependency).
 import adbc_driver_postgresql.dbapi as adbc
 import polars as pl
 
-CONN_URI = "postgresql://benchmark:benchmark@localhost:5432/benchmark_db"
+CONN_URI = "postgresql://benchmark:<password>@localhost:5432/benchmark_db"
 
 with adbc.connect(CONN_URI) as conn:
     with conn.cursor() as cur:
