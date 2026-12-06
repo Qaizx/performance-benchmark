@@ -23,6 +23,7 @@ Run order:
   query_indexed()  → same three queries (index-assisted)
 """
 
+from benchmark.env import require_env
 import io
 import os
 
@@ -37,7 +38,7 @@ RAW_CSV = os.path.join(os.path.dirname(__file__), "..", "..", "data", "raw", "al
 CONN_PARAMS = dict(
     dbname="benchmark_db",
     user="benchmark",
-    password="benchmark",
+    password=require_env("BENCH_PG_PASSWORD"),
     host="localhost",
     port=5432,
 )

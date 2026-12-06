@@ -1,4 +1,5 @@
 
+from benchmark.env import require_env
 import math
 import os
 import polars as pl
@@ -12,7 +13,7 @@ RAW_CSV = os.path.join(os.path.dirname(__file__), "..", "..", "data", "raw", "al
 HOST = "localhost"
 PORT = 1433
 USER = "sa"
-PASSWORD = "Benchmark123!"
+PASSWORD = require_env("BENCH_SQLSERVER_PASSWORD")
 DATABASE = "master"
 TABLE = "stocks"
 

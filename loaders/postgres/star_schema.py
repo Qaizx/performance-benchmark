@@ -1,3 +1,4 @@
+from benchmark.env import require_env
 import io
 import os
 import threading
@@ -10,7 +11,7 @@ from benchmark.metrics import measure
 DIM_CSV  = os.path.join(os.path.dirname(__file__), "..", "..", "data", "star_schema", "dim_symbols.csv")
 FACT_CSV = os.path.join(os.path.dirname(__file__), "..", "..", "data", "star_schema", "fact_prices.csv")
 
-DSN = dict(host="localhost", port=5432, user="benchmark", password="benchmark", dbname="benchmark_db")
+DSN = dict(host="localhost", port=5432, user="benchmark", password=require_env("BENCH_PG_PASSWORD"), dbname="benchmark_db")
   
 CREATE_DIM_SQL = """
     CREATE TABLE dim_symbols (

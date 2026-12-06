@@ -347,6 +347,20 @@ See [`examples/`](examples/README.md) for full details.
 
 ---
 
+## Setup (ตั้งค่า)
+
+Database passwords are not stored in the code. Copy `.env.example` to `.env`, set real values, and export them (docker-compose reads `.env` automatically):
+
+| Variable | Used by |
+|---|---|
+| `BENCH_PG_PASSWORD` | PostgreSQL / pgBouncer (docker-compose and `loaders/postgres/*`) |
+| `BENCH_SQLSERVER_PASSWORD` | SQL Server (docker-compose and `loaders/sqlserver/*`) |
+| `BENCH_NEO4J_PASSWORD` | Neo4j (docker-compose and `loaders/neo4j/*`) |
+
+A loader raises an error at start-up if its variable is not set.
+
+---
+
 ## How to Run
 
 ```bash

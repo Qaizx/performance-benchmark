@@ -1,3 +1,4 @@
+from benchmark.env import require_env
 import os
 import threading
 import time
@@ -6,7 +7,7 @@ from neo4j import GraphDatabase
 from benchmark.metrics import measure
 
 URI         = "bolt://localhost:7687"
-AUTH        = ("neo4j", "Benchmark123!")
+AUTH        = ("neo4j", require_env("BENCH_NEO4J_PASSWORD"))
 DIM_CSV     = os.path.join(os.path.dirname(__file__), "..", "..", "data", "star_schema", "dim_symbols.csv")
 FACT_CSV    = os.path.join(os.path.dirname(__file__), "..", "..", "data", "star_schema", "fact_prices.csv")
 FACT_SAMPLE = os.path.join(os.path.dirname(__file__), "..", "..", "data", "star_schema", "fact_prices_sample.csv")

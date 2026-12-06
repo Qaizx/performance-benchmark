@@ -40,6 +40,7 @@ Phase 7E baselines (same table structure, same data):
   COPY CSV + Polars:       67.23s   4,257 MB  ← current best
 """
 
+from benchmark.env import require_env
 import asyncio
 import io
 import os
@@ -77,7 +78,7 @@ DB_PARAMS = dict(
     port=5432,
     dbname="benchmark_db",
     user="benchmark",
-    password="benchmark",
+    password=require_env("BENCH_PG_PASSWORD"),
 )
 
 TABLE = "stocks_async_pipeline"

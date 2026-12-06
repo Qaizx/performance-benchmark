@@ -178,7 +178,7 @@ pgbouncer:
   environment:
     DB_HOST: postgres
     DB_USER: benchmark
-    DB_PASSWORD: benchmark
+    DB_PASSWORD: <redacted>
     DB_NAME: benchmark_db
     POOL_MODE: transaction
     MAX_CLIENT_CONN: 200
@@ -193,7 +193,7 @@ pgbouncer:
 ```python
 import psycopg
 with psycopg.connect(host="localhost", port=5432, dbname="benchmark_db",
-                     user="benchmark", password="benchmark") as conn:
+                     user="benchmark", password=<redacted>) as conn:
     with conn.cursor(binary=True) as cur:   # binary=True on the cursor
         cur.execute("SELECT * FROM stocks_psycopg3")
         rows = cur.fetchall()

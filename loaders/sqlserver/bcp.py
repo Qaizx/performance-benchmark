@@ -28,6 +28,7 @@ Run order:
   query()                    → GROUP BY ticker for comparison
 """
 
+from benchmark.env import require_env
 import os
 import subprocess
 import tempfile
@@ -44,7 +45,7 @@ RAW_CSV = os.path.abspath(
 HOST = "localhost"
 PORT = 1433
 USER = "sa"
-PASSWORD = "Benchmark123!"
+PASSWORD = require_env("BENCH_SQLSERVER_PASSWORD")
 DATABASE = "master"
 CONTAINER = "benchmark_sqlserver"
 

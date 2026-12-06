@@ -1,3 +1,4 @@
+from benchmark.env import require_env
 import io
 import os
 import polars as pl
@@ -12,7 +13,7 @@ DB_PARAMS = dict(
     port=5432,
     dbname="benchmark_db",
     user="benchmark",
-    password="benchmark",
+    password=require_env("BENCH_PG_PASSWORD"),
 )
 
 TABLE = "stocks_bulk_copy_polars"

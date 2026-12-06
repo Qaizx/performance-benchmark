@@ -15,6 +15,7 @@ Protocol advantage:
   At 28M rows × 5 numeric columns = 140M float parses avoided on read
 """
 
+from benchmark.env import require_env
 import io
 import os
 
@@ -29,7 +30,7 @@ RAW_CSV = os.path.join(os.path.dirname(__file__), "..", "..", "data", "raw", "al
 _COMMON = dict(
     dbname="benchmark_db",
     user="benchmark",
-    password="benchmark",
+    password=require_env("BENCH_PG_PASSWORD"),
 )
 
 DIRECT_PARAMS = dict(**_COMMON, host="localhost", port=5432)

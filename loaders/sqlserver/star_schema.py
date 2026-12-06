@@ -1,3 +1,4 @@
+from benchmark.env import require_env
 import csv
 import math
 import os
@@ -15,7 +16,7 @@ FACT_SAMPLE_CSV = os.path.join(os.path.dirname(__file__), "..", "..", "data", "s
 HOST     = "localhost"
 PORT     = 1433
 USER     = "sa"
-PASSWORD = "Benchmark123!"
+PASSWORD = require_env("BENCH_SQLSERVER_PASSWORD")
 DATABASE = "master"
 
 CHUNK_SIZE = 1000

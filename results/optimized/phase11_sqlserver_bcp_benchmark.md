@@ -61,7 +61,7 @@ already present:
 
 ```bash
 bcp dbo.stocks_bcp in /tmp/all_stocks.csv \
-    -S localhost -U sa -P 'Benchmark123!' \
+    -S localhost -U sa -P '<redacted>' \
     -d benchmark_db -c -t',' -r'\n' -F2 \
     -u -b 100000
 ```
