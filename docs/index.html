@@ -137,7 +137,7 @@
     .ch-xl   { position: relative; height: 400px; }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
-    @media (max-width: 680px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
     .grid-2 .sec { margin: 0; }
 
     .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
