@@ -255,8 +255,8 @@
     <h1>Python <span class="grad">Data Storage</span> Benchmark</h1>
     <p class="sub">28M rows &nbsp;&middot;&nbsp; 8 storage backends &nbsp;&middot;&nbsp; optimisation phases &nbsp;&middot;&nbsp; real financial OHLCV data</p>
     <div class="stats-row">
-      <div class="stat"><div class="val">2.60&times;</div><div class="lbl">Read improvement</div></div>
-      <div class="stat"><div class="val">1.98&times;</div><div class="lbl">Write improvement</div></div>
+      <div class="stat"><div class="val" id="readGain">&ndash;</div><div class="lbl">PostgreSQL read, Phase 1 &rarr; 7G</div></div>
+      <div class="stat"><div class="val" id="writeGain">&ndash;</div><div class="lbl">PostgreSQL write, Phase 1 &rarr; 7G</div></div>
       <div class="stat"><div class="val">8</div><div class="lbl">Storage paradigms</div></div>
     </div>
   </section>
@@ -453,6 +453,10 @@ const WRITE = {
   labels: ['psycopg2 COPY','psycopg3','async COPY','ADBC ingest'],
   time:   [263.43, 272, 245.09, 133.26],
 };
+// Hero cards: Phase 1 time (first entry) / Phase 7G time
+for (const [id, d, label] of [['readGain', READ, 'ADBC streaming'], ['writeGain', WRITE, 'ADBC ingest']]) {
+  document.getElementById(id).textContent = (d.time[0] / d.time[d.labels.indexOf(label)]).toFixed(2) + '×';
+}
 const QUERY = {
   labels: ['Postgres native','COPY → DuckDB','async server-side','ADBC'],
   time:   [24.27, 76.75, 18.31, 18.56],
